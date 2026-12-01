@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BACK TO BACK CRYPTO MINER</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #050805;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+header {
+  padding: 25px 10px;
+  color: #39ff14;
+  border-bottom: 1px solid #39ff14;
+  font-weight: bold;
+  font-size: 23px;
+  text-shadow: 0 0 12px #39ff14;
+}
+
+.container {
+  padding: 20px;
+  max-width: 500px;
+  margin: auto;
+}
+
+.balance {
+  background: #101810;
+  border: 1px solid #39ff14;
+  border-radius: 15px;
+  padding: 25px;
+  margin: 20px 0;
+  box-shadow: 0 0 15px #123d12;
+}
+
+.balance h2 {
+  color: #39ff14;
+  font-size: 32px;
+}
+
+.card {
+  background: #101510;
+  border: 1px solid #245c24;
+  border-radius: 12px;
+  padding: 18px;
+  margin: 15px 0;
+}
+
+.card h3 {
+  color: #39ff14;
+}
+
+button {
+  background: #39ff14;
+  color: black;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 25px;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+nav {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px 5px;
+  border-top: 1px solid #245c24;
+}
+
+nav a {
+  color: #39ff14;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+footer {
+  color: #777;
+  padding: 20px;
+  font-size: 11px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+BACK TO BACK<br>CRYPTO MINER
+</header>
+
+<div class="container">
+
+<div class="balance">
+<p>YOUR GAME BALANCE</p>
+<h2 id="balance">0.00</h2>
+<p>SIMULATED GAME POINTS</p>
+</div>
+
+<div class="card">
+<h3>₿ BITCOIN MINER</h3>
+<p>Mining speed: 1 point per click</p>
+<button onclick="mine('bitcoin')">START MINING</button>
+</div>
+
+<div class="card">
+<h3>Ξ ETHEREUM MINER</h3>
+<p>Mining speed: 2 points per click</p>
+<button onclick="mine('ethereum')">START MINING</button>
+</div>
+
+<div class="card">
+<h3>◎ SOLANA MINER</h3>
+<p>Mining speed: 3 points per click</p>
+<button onclick="mine('solana')">START MINING</button>
+</div>
+
+<div class="card">
+<h3>DAILY REWARDS</h3>
+<p>Claim your daily game bonus.</p>
+<button onclick="dailyReward()">CLAIM REWARD</button>
+</div>
+
+<div class="card">
+<h3>YOUR MINING STATUS</h3>
+<p id="status">Ready to mine!</p>
+</div>
+
+</div>
+
+<nav>
+<a href="#">HOME</a>
+<a href="#bitcoin">MINING</a>
+<a href="#rewards">REWARDS</a>
+<a href="#referrals">REFERRALS</a>
+<a href="#profile">PROFILE</a>
+</nav>
+
+<footer>
+BACK TO BACK CRYPTO MINER<br>
+Game points only. No real cryptocurrency mining.
+</footer>
+
+<script>
+let balance = Number(localStorage.getItem("balance")) || 0;
+
+function updateBalance() {
+  document.getElementById("balance").textContent =
+    balance.toFixed(2);
+  localStorage.setItem("balance", balance);
+}
+
+function mine(coin) {
+  const rewards = {
+    bitcoin: 1,
+    ethereum: 2,
+    solana: 3
+  };
+
+  balance += rewards[coin];
+  updateBalance();
+
+  document.getElementById("status").textContent =
+    "You earned " + rewards[coin] + " game points!";
+}
+
+function dailyReward() {
+  const today = new Date().toDateString();
+
+  if (localStorage.getItem("dailyReward") === today) {
+    alert("You already claimed today's reward!");
+    return;
+  }
+
+  balance += 10;
+  localStorage.setItem("dailyReward", today);
+  updateBalance();
+
+  alert("Congratulations! You earned 10 game points!");
+}
+
+updateBalance();
+</script>
+
+</body>
+</html>
